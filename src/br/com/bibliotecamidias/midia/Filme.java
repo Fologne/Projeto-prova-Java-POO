@@ -14,6 +14,6 @@ public class Filme extends Midia{
     //methods
     @Override
     public void exibir(){
-        System.out.println("TItulo: " + titulo + "Diretor: " + autor + "Ano de publicação: " + ano + "Duração: " + minutos);
+        System.out.println("Tipo: Filme\nTitulo: " + titulo + "\nDiretor: " + autor + "\nAno de publicação: " + ano + "\nDuração: " + minutos);
     }
 }

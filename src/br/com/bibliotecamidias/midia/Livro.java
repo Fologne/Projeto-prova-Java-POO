@@ -14,6 +14,6 @@ public class Livro extends Midia{
     //metodos
     @Override
     public void exibir(){
-        System.out.println("Titulo: " + titulo + "\nAutor: " + autor + "\nAno de publicação: " + ano + "\nNumero de paginas: " + paginas);
+        System.out.println("Tipo: Livro\nTitulo: " + titulo + "\nAutor: " + autor + "\nAno de publicação: " + ano + "\nNumero de paginas: " + paginas);
     }
 }

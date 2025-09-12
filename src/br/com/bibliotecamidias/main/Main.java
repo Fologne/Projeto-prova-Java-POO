@@ -23,10 +23,10 @@ public class Main{
                     excluir(midias);
                     break;
                 case 4:
-                    consultar(midias);
+                    listagem(midias);
                     break;
                 case 5:
-                    listagem(midias);
+                    totalmidia(midias);
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -163,32 +163,6 @@ public class Main{
             }
         }while(escolha != 0);
     }
-    public static void consultar(Midia[] midias){
-        int verifica = 0;
-        for(int i = 0; i < midias.length; i++){
-            if(midias[i] == null){
-                verifica++;
-            }
-        }if(verifica == midias.length){System.out.println("Nenhuma midia cadastrada, retornando ao menu");return;}
-        String nome = Teclado.LerString("Digite o nome da midia que deseja consultar");
-        for (int i = 0; i < midias.length; i++){
-            if(midias[i] instanceof Filme && Objects.equals(nome, midias[i].getTitulo())){
-                    System.out.println("Tipo: Filme");
-                    System.out.println("Nome: " + midias[i].getTitulo());
-                    System.out.println("Diretor: " + midias[i].getAutor());
-                    System.out.println("Ano de publicação: " + midias[i].getAno());
-                    System.out.println("Minutagem: " + ((Filme) midias[i]).getMinutos());
-
-            }
-            if(midias[i] instanceof Livro && Objects.equals(nome, midias[i].getTitulo())){
-                System.out.println("Tipo: Livro");
-                System.out.println("Nome: " + midias[i].getTitulo());
-                System.out.println("Autor: " + midias[i].getAutor());
-                System.out.println("Ano de publicação: " + midias[i].getAno());
-                System.out.println("Páginas: " + ((Livro) midias[i]).getPaginas());
-            }
-        }
-    }
     public static void listagem(Midia[] midias){
         int verifica = 0;
         for(int i = 0; i < midias.length; i++){
@@ -198,19 +172,20 @@ public class Main{
         }if(verifica == midias.length){System.out.println("Nenhuma midia cadastrada, retornando ao menu");return;}
         for (int i = 0; i < midias.length; i++){
             if(midias[i] instanceof Filme){
-                System.out.println("Tipo: Filme");
-                System.out.println("Nome: " + midias[i].getTitulo());
-                System.out.println("Diretor: " + midias[i].getAutor());
-                System.out.println("Ano de publicação: " + midias[i].getAno());
-                System.out.println("Minutagem: " + ((Filme) midias[i]).getMinutos() + "\n");
+                midias[i].exibir();
             }
             if(midias[i] instanceof Livro){
-                System.out.println("Tipo: Livro");
-                System.out.println("Nome: " + midias[i].getTitulo());
-                System.out.println("Autor: " + midias[i].getAutor());
-                System.out.println("Ano de publicação: " + midias[i].getAno());
-                System.out.println("Páginas: " + ((Livro) midias[i]).getPaginas() + "\n");
+                midias[i].exibir();
             }
         }
+    }
+    public static void totalmidia(Midia[] midias){
+        int verifica = 0;
+        for(int i = 0; i < midias.length; i++){
+            if(midias[i] == null){
+                verifica++;
+            }
+        }if(verifica == midias.length){System.out.println("Nenhuma midia cadastrada, retornando ao menu");return;}
+        System.out.println("Numero de midias: " + Midia.getNumeroMidias());
     }
 }

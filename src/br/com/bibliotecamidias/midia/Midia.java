@@ -20,8 +20,10 @@ public class Midia{
     public String getTitulo(){return titulo;}
     public String getAutor(){return autor;}
     public int getAno(){return ano;}
+    public static int getNumeroMidias(){return numeroMidias;}
     //metodos
     public void exibir(){
         System.out.println("Titulo: " + titulo + "\nAutor: " + autor + "\nAno de publicação: " + ano);
     }
+
 }
